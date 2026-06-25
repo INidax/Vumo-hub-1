@@ -1,0 +1,97 @@
+local Button_Activated = false
+
+local isjumping = false
+
+local character = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+
+local ScreenGui = {
+	ScreenGui = Instance.new("ScreenGui"),
+	main = Instance.new("Frame"),
+	TextButton = Instance.new("TextButton"),
+	TextLabel = Instance.new("TextLabel"),
+}
+
+ScreenGui.ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.main.Parent = ScreenGui.ScreenGui
+ScreenGui.TextButton.Parent = ScreenGui.main
+ScreenGui.TextLabel.Parent = ScreenGui.main
+
+ScreenGui.ScreenGui.Name = "ScreenGui"
+ScreenGui.ScreenGui.ResetOnSpawn = true
+ScreenGui.ScreenGui.IgnoreGuiInset = false
+ScreenGui.ScreenGui.DisplayOrder = 0
+
+ScreenGui.main.Name = "main"
+ScreenGui.main.ZIndex = 1
+ScreenGui.main.Position = UDim2.new(0.834449768, 0, 0.136033222, 0)
+ScreenGui.main.Size = UDim2.new(0, 519, 0, 665)
+ScreenGui.main.BackgroundColor3 = Color3.fromRGB(133,133,133)
+ScreenGui.main.BackgroundTransparency = 0
+ScreenGui.main.Visible = true
+ScreenGui.main.AnchorPoint = Vector2.new(0, 0)
+ScreenGui.main.ClipsDescendants = false
+ScreenGui.main.BorderSizePixel = 0
+
+ScreenGui.TextButton.Name = "TextButton"
+ScreenGui.TextButton.ZIndex = 1
+ScreenGui.TextButton.Position = UDim2.new(0.0173410401, 0, 0.0917293206, 0)
+ScreenGui.TextButton.Size = UDim2.new(0, 200, 0, 50)
+ScreenGui.TextButton.BackgroundColor3 = Color3.fromRGB(255,255,255)
+ScreenGui.TextButton.BackgroundTransparency = 0
+ScreenGui.TextButton.Text = "Jump Fly"
+ScreenGui.TextButton.TextScaled = false
+ScreenGui.TextButton.TextSize = 14
+ScreenGui.TextButton.Font = Enum.Font.SourceSans
+ScreenGui.TextButton.TextColor3 = Color3.fromRGB(0,0,0)
+ScreenGui.TextButton.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+ScreenGui.TextButton.TextStrokeTransparency = 1
+ScreenGui.TextButton.TextWrapped = false
+ScreenGui.TextButton.TextXAlignment = Enum.TextXAlignment.Center
+ScreenGui.TextButton.TextYAlignment = Enum.TextYAlignment.Center
+ScreenGui.TextButton.TextTransparency = 0
+ScreenGui.TextButton.Visible = true
+ScreenGui.TextButton.AnchorPoint = Vector2.new(0, 0)
+ScreenGui.TextButton.ClipsDescendants = false
+
+ScreenGui.TextLabel.Name = "TextLabel"
+ScreenGui.TextLabel.ZIndex = 1
+ScreenGui.TextLabel.Position = UDim2.new(0, 0, 0, 0)
+ScreenGui.TextLabel.Size = UDim2.new(0, 519, 0, 50)
+ScreenGui.TextLabel.BackgroundColor3 = Color3.fromRGB(0,0,0)
+ScreenGui.TextLabel.BackgroundTransparency = 0
+ScreenGui.TextLabel.Text = "Vumo hub"
+ScreenGui.TextLabel.TextScaled = false
+ScreenGui.TextLabel.TextSize = 14
+ScreenGui.TextLabel.Font = Enum.Font.SourceSans
+ScreenGui.TextLabel.TextColor3 = Color3.fromRGB(255,255,255)
+ScreenGui.TextLabel.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+ScreenGui.TextLabel.TextStrokeTransparency = 1
+ScreenGui.TextLabel.TextWrapped = false
+ScreenGui.TextLabel.TextXAlignment = Enum.TextXAlignment.Center
+ScreenGui.TextLabel.TextYAlignment = Enum.TextYAlignment.Center
+ScreenGui.TextLabel.TextTransparency = 0
+ScreenGui.TextLabel.Visible = true
+ScreenGui.TextLabel.AnchorPoint = Vector2.new(0, 0)
+ScreenGui.TextLabel.ClipsDescendants = false
+
+local button = script.Parent
+button.Activated:Connect(function()
+	if Button_Activated == false then
+		Button_Activated = true
+		if Button_Activated == true then
+			isjumping = false
+			while isjumping == false  do
+				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+				task.wait(0.1)
+
+			end
+		end
+	end
+
+	if Button_Activated == true then
+		Button_Activated = false
+		isjumping = true
+	end
+end)
