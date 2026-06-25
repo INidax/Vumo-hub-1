@@ -1,0 +1,78 @@
+local player = game.Players.LocalPlayer
+
+local character = player.Character or player.CharacterAdded:Wait()
+
+local humanoid = character:WaitForChild("Humanoid")
+
+local isjumping = false
+
+local Button_Activated = false
+
+local ScreenGui = {
+	ScreenGui = Instance.new("ScreenGui"),
+	main = Instance.new("Frame"),
+	TextButton = Instance.new("TextButton"),
+}
+
+ScreenGui.ScreenGui.Parent = game.CoreGui
+ScreenGui.main.Parent = ScreenGui.ScreenGui
+ScreenGui.TextButton.Parent = ScreenGui.main
+
+ScreenGui.ScreenGui.Name = "ScreenGui"
+ScreenGui.ScreenGui.ResetOnSpawn = true
+ScreenGui.ScreenGui.IgnoreGuiInset = false
+ScreenGui.ScreenGui.DisplayOrder = 0
+
+ScreenGui.main.Name = "main"
+ScreenGui.main.ZIndex = 1
+ScreenGui.main.Position = UDim2.new(0.834449768, 0, 0.136033222, 0)
+ScreenGui.main.Size = UDim2.new(0, 519, 0, 665)
+ScreenGui.main.BackgroundColor3 = Color3.fromRGB(133,133,133)
+ScreenGui.main.BackgroundTransparency = 0
+ScreenGui.main.Visible = true
+ScreenGui.main.AnchorPoint = Vector2.new(0, 0)
+ScreenGui.main.ClipsDescendants = false
+ScreenGui.main.BorderSizePixel = 0
+
+ScreenGui.TextButton.Name = "TextButton"
+ScreenGui.TextButton.ZIndex = 1
+ScreenGui.TextButton.Position = UDim2.new(0.389210016, 0, 0.165413529, 0)
+ScreenGui.TextButton.Size = UDim2.new(0, 200, 0, 50)
+ScreenGui.TextButton.BackgroundColor3 = Color3.fromRGB(255,255,255)
+ScreenGui.TextButton.BackgroundTransparency = 0
+ScreenGui.TextButton.Text = "Button"
+ScreenGui.TextButton.TextScaled = false
+ScreenGui.TextButton.TextSize = 14
+ScreenGui.TextButton.Font = Enum.Font.SourceSans
+ScreenGui.TextButton.TextColor3 = Color3.fromRGB(0,0,0)
+ScreenGui.TextButton.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+ScreenGui.TextButton.TextStrokeTransparency = 1
+ScreenGui.TextButton.TextWrapped = false
+ScreenGui.TextButton.TextXAlignment = Enum.TextXAlignment.Center
+ScreenGui.TextButton.TextYAlignment = Enum.TextYAlignment.Center
+ScreenGui.TextButton.TextTransparency = 0
+ScreenGui.TextButton.Visible = true
+ScreenGui.TextButton.AnchorPoint = Vector2.new(0, 0)
+ScreenGui.TextButton.ClipsDescendants = false
+
+
+local button = script.Parent
+button.Activated:Connect(function()
+	if Button_Activated == false then
+		Button_Activated = true
+		if Button_Activated == true then
+			isjumping = false
+			while isjumping == false  do
+				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+				task.wait(0.1)
+				
+			end
+		end
+	end
+	
+	if Button_Activated == true then
+		Button_Activated = false
+		isjumping = true
+	end
+end)
+
